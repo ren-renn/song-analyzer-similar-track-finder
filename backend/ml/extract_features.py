@@ -50,7 +50,8 @@ def main():
     for i, path in enumerate(files, 1):
         try:
             features = extract(path)
-        except Exception as exc:  # keep going if one file is corrupt
+        except (ValueError, RuntimeError, EOFError, OSError) as exc:
+            # unreadable or corrupt audio; skip it and keep going
             failed.append((path.name, str(exc)))
             continue
         rows.append({"file": path.name, "genre": path.parent.name, **features})

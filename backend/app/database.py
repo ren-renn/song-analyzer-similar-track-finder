@@ -9,7 +9,7 @@ DATABASE_URL = os.getenv(
 )
 
 engine = create_engine(DATABASE_URL)
-SessonLocal = sessionmaker(bind=engine)
+SessionLocal = sessionmaker(bind=engine)
 
 class Base(DeclarativeBase):
     pass
