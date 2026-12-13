@@ -1,0 +1,132 @@
+{
+  "model": "svm_rbf",
+  "cv_accuracy": 0.7122169811320755,
+  "test_accuracy": 0.71,
+  "all_cv_accuracies": {
+    "logistic_regression": 0.6783883647798742,
+    "svm_rbf": 0.7122169811320755,
+    "random_forest": 0.6959905660377359
+  },
+  "confusion_matrix": {
+    "blues": {
+      "blues": 14,
+      "classical": 0,
+      "country": 0,
+      "disco": 1,
+      "hiphop": 1,
+      "jazz": 1,
+      "metal": 3,
+      "pop": 0,
+      "reggae": 0,
+      "rock": 2
+    },
+    "classical": {
+      "blues": 0,
+      "classical": 19,
+      "country": 0,
+      "disco": 0,
+      "hiphop": 0,
+      "jazz": 1,
+      "metal": 0,
+      "pop": 1,
+      "reggae": 1,
+      "rock": 0
+    },
+    "country": {
+      "blues": 2,
+      "classical": 0,
+      "country": 15,
+      "disco": 2,
+      "hiphop": 1,
+      "jazz": 0,
+      "metal": 0,
+      "pop": 0,
+      "reggae": 2,
+      "rock": 2
+    },
+    "disco": {
+      "blues": 1,
+      "classical": 0,
+      "country": 0,
+      "disco": 8,
+      "hiphop": 3,
+      "jazz": 0,
+      "metal": 0,
+      "pop": 0,
+      "reggae": 1,
+      "rock": 0
+    },
+    "hiphop": {
+      "blues": 0,
+      "classical": 0,
+      "country": 0,
+      "disco": 4,
+      "hiphop": 15,
+      "jazz": 0,
+      "metal": 0,
+      "pop": 0,
+      "reggae": 3,
+      "rock": 1
+    },
+    "jazz": {
+      "blues": 0,
+      "classical": 1,
+      "country": 1,
+      "disco": 1,
+      "hiphop": 0,
+      "jazz": 18,
+      "metal": 0,
+      "pop": 1,
+      "reggae": 0,
+      "rock": 0
+    },
+    "metal": {
+      "blues": 0,
+      "classical": 0,
+      "country": 0,
+      "disco": 0,
+      "hiphop": 0,
+      "jazz": 0,
+      "metal": 16,
+      "pop": 0,
+      "reggae": 0,
+      "rock": 0
+    },
+    "pop": {
+      "blues": 0,
+      "classical": 0,
+      "country": 1,
+      "disco": 4,
+      "hiphop": 0,
+      "jazz": 0,
+      "metal": 0,
+      "pop": 14,
+      "reggae": 1,
+      "rock": 3
+    },
+    "reggae": {
+      "blues": 3,
+      "classical": 0,
+      "country": 1,
+      "disco": 0,
+      "hiphop": 0,
+      "jazz": 0,
+      "metal": 0,
+      "pop": 2,
+      "reggae": 12,
+      "rock": 1
+    },
+    "rock": {
+      "blues": 0,
+      "classical": 0,
+      "country": 2,
+      "disco": 0,
+      "hiphop": 0,
+      "jazz": 0,
+      "metal": 1,
+      "pop": 2,
+      "reggae": 0,
+      "rock": 11
+    }
+  }
+}
