@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 
 from backend.app.database import SessionLocal
 from backend.app.ml_service import MODEL_VERSION, predict_genre
 from backend.app.models import Prediction
+from backend.app.similarity import find_similar
 
 app = FastAPI(title="Song Analyzer API")
 
@@ -35,3 +36,11 @@ async def analyze(file: Annotated[UploadFile, File()]):
         db.commit()
 
     return {"genre": genre, "confidence": round(confidence, 3)}
+
+
+@app.get("/api/similar/{track_id}")
+def similar(track_id: int, k: Annotated[int, Query(ge=1, le=20)] = 5):
+    results = find_similar(track_id, k=k)
+    if results is None:
+        raise HTTPException(status_code=404, detail="Track not found")
+    return {"track_id": track_id, "results": results}
