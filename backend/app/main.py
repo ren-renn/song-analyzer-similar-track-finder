@@ -5,7 +5,7 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from backend.app.database import SessionLocal
 from backend.app.ml_service import MODEL_VERSION, predict_genre
 from backend.app.models import Prediction
-from backend.app.similarity import find_similar
+from backend.app.similarity import find_similar, similar_to_clip
 
 app = FastAPI(title="Song Analyzer API")
 
@@ -27,7 +27,7 @@ async def analyze(file: Annotated[UploadFile, File()]):
         raise HTTPException(status_code=413, detail="File is larger than 10 MB.")
 
     try:
-        genre, confidence = predict_genre(data)
+        genre, confidence, features = predict_genre(data)
     except (ValueError, RuntimeError, EOFError, OSError):
         raise HTTPException(status_code=422, detail="Could not read this audio file.")
 
@@ -35,7 +35,11 @@ async def analyze(file: Annotated[UploadFile, File()]):
         db.add(Prediction(genre=genre, confidence=confidence, model_version=MODEL_VERSION))
         db.commit()
 
-    return {"genre": genre, "confidence": round(confidence, 3)}
+    return {
+        "genre": genre,
+        "confidence": round(confidence, 3),
+        "similar": similar_to_clip(features, k=5),
+    }
 
 
 @app.get("/api/similar/{track_id}")

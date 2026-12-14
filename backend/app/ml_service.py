@@ -17,7 +17,7 @@ MODEL_VERSION = "svm_rbf-v1"
 
 
 def predict_genre(data: bytes):
-    """Return (genre, confidence) for the raw bytes of a WAV file."""
+    """Return (genre, confidence, features) for the raw bytes of a WAV file."""
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         tmp.write(data)
         path = tmp.name
@@ -29,4 +29,4 @@ def predict_genre(data: bytes):
     X = pd.DataFrame([features])[FEATURE_NAMES]
     probs = MODEL.predict_proba(X)[0]
     best = int(probs.argmax())
-    return LABELS[best], float(probs[best])
+    return LABELS[best], float(probs[best]), features
