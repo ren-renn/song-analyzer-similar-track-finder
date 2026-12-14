@@ -3,6 +3,7 @@ import { useState } from 'react'
 type Analysis = {
   genre: string
   confidence: number
+  similar: Similar[]
 }
 
 type Similar = {
@@ -17,14 +18,12 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<Analysis | null>(null)
-  const [trackId, setTrackId] = useState<number | null>(null)
-  const [similar, setSimilar] = useState<Similar[]>([])
 
   async function analyze() {
     if (!file) return
     setLoading(true)
     setError(null)
-    setSimilar([])
+    setResult(null)
 
     try {
       const body = new FormData()
@@ -35,19 +34,11 @@ export default function App() {
         throw new Error(data.detail ?? `Request failed (${res.status})`)
       }
       setResult(await res.json())
-      setTrackId(null)
     } catch (err) {
-      setResult(null)
       setError(err instanceof Error ? err.message : 'Something went wrong')
     } finally {
       setLoading(false)
     }
-  }
-
-  async function loadSimilar(id: number) {
-    const res = await fetch(`/api/similar/${id}?k=5`)
-    const data = await res.json()
-    setSimilar(data.results ?? [])
   }
 
   return (
@@ -90,6 +81,25 @@ export default function App() {
             <p className="text-sm text-slate-400">
               Confidence {(result.confidence * 100).toFixed(1)}%
             </p>
+          </section>
+        )}
+
+        {result && result.similar.length > 0 && (
+          <section className="space-y-3 rounded-lg border border-slate-700 p-6">
+            <h2 className="text-sm uppercase tracking-wide text-slate-400">Similar tracks</h2>
+            <ul className="divide-y divide-slate-700">
+              {result.similar.map((track) => (
+                <li key={track.track_id} className="flex items-center justify-between py-3">
+                  <div>
+                    <p className="font-medium">{track.title}</p>
+                    <p className="text-sm capitalize text-slate-400">{track.genre}</p>
+                  </div>
+                  <span className="text-sm text-slate-300">
+                    {(track.similarity * 100).toFixed(1)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </div>
